@@ -308,18 +308,13 @@ h6 {
 .home-copy p {
   max-width: 52ch;
   margin: 0;
-  color: var(--secondary);
-  font-size: 13px;
+  color: var(--primary);
+  font-size: 14px;
   line-height: 1.65;
 }
 
 .home-copy p + p {
   margin-top: 11px;
-}
-
-.home-copy .home-bio {
-  color: var(--primary);
-  font-size: 14px;
 }
 
 /* Post lists */
