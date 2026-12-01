@@ -302,7 +302,7 @@ h6 {
 }
 
 .home-copy {
-  padding-top: 1px;
+  margin-top: -6px;
 }
 
 .home-copy p {
@@ -708,6 +708,10 @@ html.has-photo-lightbox {
   .home-intro {
     grid-template-columns: 1fr;
     gap: 25px;
+  }
+
+  .home-copy {
+    margin-top: 0;
   }
 
   .home-headshot {
