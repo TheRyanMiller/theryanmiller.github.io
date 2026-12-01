@@ -281,8 +281,7 @@ h6 {
 }
 
 /* Home */
-.home-profile,
-.home-work {
+.home-profile {
   --home-photo-width: 180px;
   --home-column-gap: clamp(34px, 6vw, 52px);
   max-width: 700px;
@@ -306,51 +305,21 @@ h6 {
   padding-top: 1px;
 }
 
-.home-bio,
-.home-personal {
+.home-copy p {
   max-width: 52ch;
-}
-
-.home-bio,
-.home-personal,
-.home-work-item dd {
+  margin: 0;
   color: var(--secondary);
   font-size: 13px;
   line-height: 1.65;
 }
 
-.home-bio {
-  margin-bottom: 0;
+.home-copy p + p {
+  margin-top: 11px;
 }
 
-.home-personal {
-  margin: 9px 0 0;
-}
-
-.home-work {
-  margin-top: clamp(30px, 4vw, 38px);
-}
-
-.home-work-list {
-  margin: 0;
-}
-
-.home-work-item {
-  display: grid;
-  grid-template-columns: var(--home-photo-width) minmax(0, 1fr);
-  gap: var(--home-column-gap);
-  padding: 6px 0;
-}
-
-.home-work-item dt {
-  color: var(--tertiary);
-  font-size: 9px;
-  letter-spacing: 0.035em;
-  text-align: right;
-}
-
-.home-work-item dd {
-  margin: 0;
+.home-copy .home-bio {
+  color: var(--primary);
+  font-size: 14px;
 }
 
 /* Post lists */
@@ -748,20 +717,6 @@ html.has-photo-lightbox {
 
   .home-headshot {
     width: 128px;
-  }
-
-  .home-work {
-    margin-top: 36px;
-  }
-
-  .home-work-item {
-    grid-template-columns: 1fr;
-    gap: 2px;
-    padding: 9px 0;
-  }
-
-  .home-work-item dt {
-    text-align: left;
   }
 
   .photo-grid {
