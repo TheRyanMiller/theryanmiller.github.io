@@ -589,26 +589,59 @@ pre code,
 }
 
 /* Photography */
+/* Landscapes run full width; portrait pairs share a row at equal height. */
 .photo-grid {
-  columns: 2;
-  column-gap: 10px;
+  display: grid;
+  gap: 10px;
+}
+
+.photo-grid__pair {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+/* Grow by aspect ratio so both photos get the same height. Scaled up because
+   grow values that sum to less than 1 leave part of the row empty. */
+.photo-grid__pair > .photo-grid__item {
+  flex-grow: calc(var(--ratio) * 100);
+  flex-shrink: 1;
+  flex-basis: 0;
+  min-width: 0;
 }
 
 .photo-grid__item {
   appearance: none;
   display: block;
   width: 100%;
-  margin: 0 0 10px;
+  margin: 0;
   padding: 0;
   border: 0;
   border-radius: 0;
-  background: transparent;
   box-shadow: none;
-  break-inside: avoid;
   cursor: zoom-in;
+  position: relative;
+  overflow: hidden;
+  background: var(--divider);
+}
+
+.photo-grid__item--solo {
+  justify-self: center;
+  width: calc(50% - 5px);
+}
+
+/* Blurred tiny preview, shown until the thumbnail covers it. */
+.photo-grid__item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--placeholder) center / cover;
+  filter: blur(14px) saturate(0.88);
+  transform: scale(1.15);
 }
 
 .photo-grid__item img {
+  position: relative;
   display: block;
   width: 100%;
   filter: saturate(0.88);
@@ -647,7 +680,7 @@ html.has-photo-lightbox {
 
 .photo-lightbox img {
   display: block;
-  width: auto;
+  width: min(var(--photo-width), calc(100vw - 32px), calc((100dvh - 32px) * var(--photo-ratio)));
   max-width: calc(100vw - 32px);
   height: auto;
   max-height: calc(100dvh - 32px);
@@ -716,10 +749,6 @@ html.has-photo-lightbox {
 
   .home-headshot {
     width: 128px;
-  }
-
-  .photo-grid {
-    columns: 1;
   }
 
 }

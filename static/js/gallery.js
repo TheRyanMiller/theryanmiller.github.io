@@ -9,17 +9,33 @@
 
   function open(item) {
     var index = items.indexOf(item);
+    var thumb = item.querySelector('img');
+    var src = item.dataset.photoSrc;
+    var width = Number(item.dataset.photoWidth);
+    var height = Number(item.dataset.photoHeight);
     activeItem = item;
 
     if (typeof lightbox.showModal !== 'function') {
-      window.open(item.dataset.photoSrc, '_blank', 'noopener');
+      window.open(src, '_blank', 'noopener');
       return;
     }
 
-    image.src = item.dataset.photoSrc;
+    // Show the grid thumbnail at full size right away (it is already loaded),
+    // then swap in the original once it has downloaded and decoded.
+    lightbox.style.setProperty('--photo-width', width + 'px');
+    lightbox.style.setProperty('--photo-ratio', width / height);
+    image.width = width;
+    image.height = height;
+    image.src = thumb.currentSrc || thumb.src;
     image.alt = 'Photo ' + (index + 1) + ' of ' + items.length;
     document.documentElement.classList.add('has-photo-lightbox');
     lightbox.showModal();
+
+    var full = new Image();
+    full.src = src;
+    full.decode().then(function () {
+      if (activeItem === item && lightbox.open) image.src = src;
+    }, function () {});
   }
 
   gallery.addEventListener('click', function (event) {

@@ -7,24 +7,49 @@ title: Photography
   <h1>photography</h1>
 </header>
 
+{% comment %}
+  Landscape photos run the full width. Two portraits in a row share one line,
+  sized to the same height; a portrait without a partner sits centred.
+{% endcomment %}
+{% assign photos = site.data.photos %}
+{% assign pair_open = false %}
 <div class="photo-grid" data-photo-gallery>
-  {% for photo in site.data.photos %}
+  {% for photo in photos %}
+    {% assign next = photos[forloop.index] %}
+    {% assign shape = 'wide' %}
+    {% if photo.height > photo.width %}
+      {% if pair_open %}
+        {% assign shape = 'pair-end' %}
+      {% elsif next.height > next.width %}
+        {% assign shape = 'pair-start' %}
+      {% else %}
+        {% assign shape = 'solo' %}
+      {% endif %}
+    {% endif %}
+    {% assign thumb = photo.path | split: '/' | last | split: '.' | first | prepend: '/photos/gallery/thumbs/' | relative_url %}
+    {% if shape == 'pair-start' %}<div class="photo-grid__pair">{% assign pair_open = true %}{% endif %}
     <button
-      class="photo-grid__item"
+      class="photo-grid__item{% if shape == 'solo' %} photo-grid__item--solo{% endif %}"
       type="button"
       data-photo-item
       data-photo-src="{{ photo.path | relative_url }}"
+      data-photo-width="{{ photo.width }}"
+      data-photo-height="{{ photo.height }}"
+      style="--placeholder: url({{ photo.placeholder }}); --ratio: {{ photo.width | times: 1.0 | divided_by: photo.height | round: 4 }}"
       aria-label="Open photo {{ forloop.index }} of {{ forloop.length }}"
     >
       <img
-        src="{{ photo.path | relative_url }}"
+        src="{{ thumb }}-960.webp"
+        srcset="{{ thumb }}-400.webp 400w, {{ thumb }}-640.webp 640w, {{ thumb }}-960.webp 960w, {{ thumb }}-1280.webp 1280w"
+        sizes="{% if shape == 'wide' %}(max-width: 650px) calc(100vw - 36px), 622px{% else %}(max-width: 650px) calc(50vw - 23px), 306px{% endif %}"
         width="{{ photo.width }}"
         height="{{ photo.height }}"
         alt=""
         decoding="async"
-        {% if forloop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+        {% if forloop.index <= 2 %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
       >
     </button>
+    {% if shape == 'pair-end' %}</div>{% assign pair_open = false %}{% endif %}
   {% endfor %}
 </div>
 
