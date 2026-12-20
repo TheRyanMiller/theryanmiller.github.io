@@ -10,6 +10,10 @@ description: Ryan Miller writes software and leads teams in DeFi. Lately he’s 
     <img
       class="home-headshot"
       src="{{ '/static/img/headshot.webp' | relative_url }}"
+      srcset="{{ '/static/img/headshot-256.webp' | relative_url }} 256w,
+              {{ '/static/img/headshot-384.webp' | relative_url }} 384w,
+              {{ '/static/img/headshot.webp' | relative_url }} 512w"
+      sizes="(max-width: 650px) 128px, 180px"
       width="512"
       height="512"
       alt="Ryan Miller"

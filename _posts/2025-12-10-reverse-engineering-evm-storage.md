@@ -15,13 +15,19 @@ Raw EVM traces are good at showing that storage changed and bad at explaining wh
 
 <div style="display: flex; justify-content: center; gap: 16px; margin: 20px 0;">
     <div style="text-align: center; flex: 1; max-width: 48%;">
-        <img src="/static/img/posts/slotscan-transaction.png" alt="SlotScan transaction view" style="width: 100%; aspect-ratio: 1/1.18; object-fit: cover; object-position: top; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); border-radius: 4px;"/>
+        <picture>
+            <source type="image/webp" srcset="/static/img/posts/slotscan-transaction.webp"/>
+            <img src="/static/img/posts/slotscan-transaction.png" alt="SlotScan transaction view" width="2030" height="2328" decoding="async" style="width: 100%; aspect-ratio: 1/1.18; object-fit: cover; object-position: top; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); border-radius: 4px;"/>
+        </picture>
         <em style="color: #808080; display: block; margin-top: 8px; font-size: 0.9em;">
             Example "Transaction" view from SlotScan.info
         </em>
     </div>
     <div style="text-align: center; flex: 1; max-width: 48%;">
-        <img src="/static/img/posts/slotscan-layout.png" alt="SlotScan layout view" style="width: 100%; aspect-ratio: 1/1.18; object-fit: cover; object-position: top; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); border-radius: 4px;"/>
+        <picture>
+            <source type="image/webp" srcset="/static/img/posts/slotscan-layout.webp"/>
+            <img src="/static/img/posts/slotscan-layout.png" alt="SlotScan layout view" width="1918" height="2342" decoding="async" style="width: 100%; aspect-ratio: 1/1.18; object-fit: cover; object-position: top; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); border-radius: 4px;"/>
+        </picture>
         <em style="color: #808080; display: block; margin-top: 8px; font-size: 0.9em;">
             Example "Layout" view from SlotScan.info
         </em>

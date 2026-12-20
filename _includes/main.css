@@ -1,4 +1,16 @@
-@import "syntax.css";
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 400;
+  font-display: swap;
+  src: url("{{ regular_font }}") format("woff2");
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-weight: 500;
+  font-display: swap;
+  src: url("{{ medium_font }}") format("woff2");
+}
 
 :root {
   color-scheme: light;
@@ -614,6 +626,9 @@ pre code,
   appearance: none;
   display: block;
   width: 100%;
+  /* Reserve the row while the browser skips offscreen images and blur filters. */
+  aspect-ratio: var(--ratio);
+  content-visibility: auto;
   margin: 0;
   padding: 0;
   border: 0;
@@ -668,7 +683,7 @@ html.has-photo-lightbox {
   overflow: visible;
   border: 0;
   outline: 0;
-  background: transparent;
+  background: transparent center / cover;
   box-shadow: none;
   cursor: zoom-out;
 }
@@ -683,9 +698,14 @@ html.has-photo-lightbox {
   width: min(var(--photo-width), calc(100vw - 32px), calc((100dvh - 32px) * var(--photo-ratio)));
   max-width: calc(100vw - 32px);
   height: auto;
+  aspect-ratio: var(--photo-ratio);
   max-height: calc(100dvh - 32px);
   object-fit: contain;
   cursor: default;
+}
+
+.photo-lightbox img:not([src]) {
+  opacity: 0;
 }
 
 /* Error */

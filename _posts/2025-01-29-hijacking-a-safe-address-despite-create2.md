@@ -35,7 +35,10 @@ Safe follows the **EIP-1167 minimal proxy pattern**. The proxy deployments come 
 This data is hashed into the `CREATE2` salt, ensuring deterministic deployment across chains. Normally, deployment looks like this:
 
 <p align="center" >
-    <img src="/static/img/posts/safe-deployment-happy-path.png" alt="Normal deterministic Safe deployment flow" width="650"/>
+    <picture>
+        <source type="image/webp" srcset="/static/img/posts/safe-deployment-happy-path.webp"/>
+        <img src="/static/img/posts/safe-deployment-happy-path.png" alt="Normal deterministic Safe deployment flow" width="1214" height="478" loading="lazy" decoding="async"/>
+    </picture>
     <em style="color: #808080;"><br/>
         Safe deployment happy path.
     </em>
@@ -54,7 +57,10 @@ Let’s say you deploy on a new chain, **Sonic**, which at the time of observati
 4. An attacker **deploys the implementation contract**, then calls `setup()` themselves—setting their own owners and threshold.
 
 <p align="center" >
-    <img src="/static/img/posts/safe-address-hijack.png" alt="Safe address hijacking flow when the implementation is missing" width="650"/>
+    <picture>
+        <source type="image/webp" srcset="/static/img/posts/safe-address-hijack.webp"/>
+        <img src="/static/img/posts/safe-address-hijack.png" alt="Safe address hijacking flow when the implementation is missing" width="1270" height="480" loading="lazy" decoding="async"/>
+    </picture>
     <em style="color: #808080;"><br/>
         Safe address theft.
     </em>
