@@ -11,7 +11,9 @@ tags:
 - Performance
 ---
 
-I built [SlotScan](https://slotscan.info/) to decode contract storage layouts and let users trace every storage write in a transaction back to a human-readable variable. Until now, no standard RPC method could produce the view we wanted, so building it required an awkward combination of expensive trace calls.
+I built [SlotScan](https://slotscan.info/) to help security researchers and incident response teams quickly decode contract storage layouts and trace individual storage writes back to human-readable variables.
+
+It’s been used extensively in DeFi exploit investigations, including the [yETH exploit](https://github.com/yearn/yearn-security/blob/master/disclosures/2025-12-01.md).
 
 In [Part 1](/reverse-engineering-evm-storage.html), I wrote that multiple trace passes were necessary to collect the state diff, ordered writes, call-frame attribution, and hash preimages SlotScan needs.
 
